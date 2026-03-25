@@ -1101,6 +1101,20 @@ LauncherPage {
                         }
                     }
 
+                    //// === CUSTOM SEARCH FIELD ===
+                    TextField {
+                        id: customSearchInput
+                        placeholderText: qsTr("Custom search URL (%s for query)")
+                        text: mainView.searchEngineName !== undefined ? mainView.searchEngineName : ""
+                        onTextChanged: {
+                            mainView.searchEngineName = text
+                        }
+                        width: parent.width * 0.9
+                        font.pixelSize: mainView.mediumFontSize
+                        // Optional: kleine Abstände
+                        padding: mainView.innerSpacing / 2
+                    }
+
                     function createCheckboxes() {
                         var component = Qt.createComponent("/Checkbox.qml", designSettingsItemColumn)
                         var properties = { "actionId": "duckduckgo",
